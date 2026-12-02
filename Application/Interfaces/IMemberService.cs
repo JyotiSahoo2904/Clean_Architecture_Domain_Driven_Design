@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 
-namespace Application.Services
+namespace Application.Interfaces
 {
     //This interface is use for Bussiness Rule / USE CASE
     public interface IMemberService

@@ -3,15 +3,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Common
 {
-    public class BaseEntity
+    public abstract class BaseEntity
     {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public Guid ID { get; set; }
-        public DateTimeOffset DateCreated { get; set; } = DateTimeOffset.Now;
-        public DateTimeOffset? DateUpdated { get; set; }
-        public DateTimeOffset? DateDeleted { get; set; }
-        public Guid UserID { get; set; }
-        public bool IsDeleted { get; set; } = false;
+        /// <summary>
+        /// Unique identifier for this entity.
+        /// </summary>
+        public virtual Guid Id { get; set; }
+
+        /// <summary>
+        /// Initializes a new instance of BaseEntity with a new GUID.
+        /// </summary>
+        protected BaseEntity()
+        {
+            Id = Guid.NewGuid();
+        }
+
     }
 }

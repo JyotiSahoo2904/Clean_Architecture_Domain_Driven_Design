@@ -1,8 +1,7 @@
-using Application;
-using Infrastructure;
-using Domain.Entities;
-using Application.Services;
 using Application.Interfaces;
+using Application.Services;
+using Domain.Interfaces;
+using Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
