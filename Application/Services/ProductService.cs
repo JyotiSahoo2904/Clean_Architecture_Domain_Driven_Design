@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.DTOs;
+using Application.Interfaces;
 using Domain.Entities;
 using Domain.Interfaces;
 
@@ -19,12 +20,32 @@ namespace Application.Services
 
             return product;
         }
+              
 
-        public async Task<List<Product>> GetAllProducts()
+        public async Task<IEnumerable<ProductDto>> GetAllAsync()
         {
-            // Fix: Ensure the repository method is asynchronous and returns Task<List<Product>>
-            var products = await _productRepository.GetAllProductsAsync();
-            return products;
+            var products = await _productRepository.GetAllAsync();
+            return products.Select(p => new ProductDto(p.Id, p.Name, p.Description, p.Price));
+        }
+
+        Task<ProductDto> IProductService.GetByIdAsync(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ProductDto> CreateAsync(CreateProductDto dto)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task UpdateAsync(int id, UpdateProductDto dto)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task DeleteAsync(int id)
+        {
+            throw new NotImplementedException();
         }
     }
 }
