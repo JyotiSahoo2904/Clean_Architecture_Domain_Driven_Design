@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.DTOs;
+using Application.Interfaces;
 using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,14 +14,14 @@ namespace Clean_Architecture_Domain_Driven_Design.Controllers
         public ProductsController(IProductService productService) => _productService = productService;
 
         [HttpGet("all")]
-        public async  Task<List<Product>> Get()
+        public async  Task<IEnumerable<ProductDto>> Get()
         {
-            var products = await _productService.GetAllProducts();
-            return products;
+            return  await _productService.GetAllAsync();
+           
         }
        
         [HttpGet("{id}")]
-        public async Task<Product> Get(int id)
+        public async Task<ProductDto> Get(int id)
         {
             var product = await _productService.GetByIdAsync(id);
             return product;

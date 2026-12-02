@@ -1,33 +1,44 @@
 ﻿using Domain.Entities;
 using Domain.Interfaces;
+using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories
 {
     public class ProductRepository:IProductRepository
     {
-        public static List<Product> lstProducts = new List<Product>()
+        private readonly ApplicationDbContext _context;
+
+        public ProductRepository(ApplicationDbContext context)
         {
-           new Product{  Id =1 ,Name= "Product1"},
-           new Product{  Id =2 ,Name= "Product2"},
-           new Product{  Id =3 ,Name= "Product3"},
-           new Product{  Id =4 ,Name= "Product4"},
-           new Product{  Id =5 ,Name= "Product5"},
-           new Product{  Id =6 ,Name= "Product6" }
-        };
-        public List<Product> GetAllProducts()
+            _context = context;
+        }
+
+        public async Task<IEnumerable<Product>> GetAllAsync()
         {
-            return lstProducts;
+            return await _context.Products.ToListAsync();
         }
 
         public async Task<Product> GetByIdAsync(int id)
         {
-          
-            return await Task.FromResult(lstProducts.FirstOrDefault(x => x.Id == id));
+
+            return await _context.Products.FindAsync(id);
         }
-        public async Task<List<Product>> GetAllProductsAsync()
+        
+
+        public Task<Product> AddAsync(Product product)
         {
-           
-            return await Task.FromResult(lstProducts);
+            throw new NotImplementedException();
+        }
+
+        public Task UpdateAsync(Product product)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task DeleteAsync(int id)
+        {
+            throw new NotImplementedException();
         }
     }
 }

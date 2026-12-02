@@ -1,11 +1,14 @@
-﻿using Domain.Entities;
+﻿using Application.DTOs;
+using Domain.Entities;
 
 namespace Application.Interfaces
 {
     public interface IProductService
     {
-        Task<List<Product>> GetAllProducts();
-
-        Task<Product> GetByIdAsync(int id);
+        Task<IEnumerable<ProductDto>> GetAllAsync();
+        Task<ProductDto> GetByIdAsync(int id);
+        Task<ProductDto> CreateAsync(CreateProductDto dto);
+        Task UpdateAsync(int id, UpdateProductDto dto);
+        Task DeleteAsync(int id);
     }
 }
