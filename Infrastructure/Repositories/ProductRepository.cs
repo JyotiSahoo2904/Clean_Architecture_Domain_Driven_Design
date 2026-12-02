@@ -1,7 +1,7 @@
-﻿using Application.Interfaces;
-using Domain.Entities;
+﻿using Domain.Entities;
+using Domain.Interfaces;
 
-namespace Infrastructure
+namespace Infrastructure.Repositories
 {
     public class ProductRepository:IProductRepository
     {
