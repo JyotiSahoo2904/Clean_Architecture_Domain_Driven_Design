@@ -16,29 +16,37 @@ namespace Infrastructure.Repositories
 
         public async Task<IEnumerable<Product>> GetAllAsync()
         {
-            return await _context.Products.ToListAsync();
+            return await _context.Product.ToListAsync();
         }
 
         public async Task<Product> GetByIdAsync(int id)
         {
 
-            return await _context.Products.FindAsync(id);
+            return await _context.Product.FindAsync(id);
         }
         
 
-        public Task<Product> AddAsync(Product product)
+        public async Task<Product> AddAsync(Product product)
         {
-            throw new NotImplementedException();
+            await _context.Product.AddAsync(product);
+            await _context.SaveChangesAsync();
+            return product;
         }
 
-        public Task UpdateAsync(Product product)
+        public async Task UpdateAsync(Product product)
         {
-            throw new NotImplementedException();
+            _context.Product.Update(product);
+            await _context.SaveChangesAsync();
         }
 
-        public Task DeleteAsync(int id)
+        public async Task DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var product = await _context.Product.FindAsync(id);
+            if (product != null)
+            {
+                _context.Product.Remove(product);
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

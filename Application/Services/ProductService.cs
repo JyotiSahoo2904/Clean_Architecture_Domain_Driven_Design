@@ -12,14 +12,7 @@ namespace Application.Services
         public ProductService(IProductRepository productRepository)
         {
             this._productRepository = productRepository;
-        }
-
-        public async Task<Product> GetByIdAsync(int id)
-        {
-            var product = await _productRepository.GetByIdAsync(id);
-
-            return product;
-        }
+        }       
               
 
         public async Task<IEnumerable<ProductDto>> GetAllAsync()
@@ -28,24 +21,38 @@ namespace Application.Services
             return products.Select(p => new ProductDto(p.Id, p.Name, p.Description, p.Price));
         }
 
-        Task<ProductDto> IProductService.GetByIdAsync(int id)
+        public async Task<ProductDto> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            var product = await _productRepository.GetByIdAsync(id);
+            if(product == null)
+                throw new InvalidOperationException("Product not found");
+            return new ProductDto(product.Id, product.Name, product.Description, product.Price);    
         }
 
-        public Task<ProductDto> CreateAsync(CreateProductDto dto)
+        public async Task<ProductDto> CreateAsync(CreateProductDto dto)
         {
-            throw new NotImplementedException();
+            var product = new Product(dto.Name, dto.Description, dto.Price);
+            await _productRepository.AddAsync(product);
+            return new ProductDto(product.Id, product.Name, product.Description, product.Price);
         }
 
-        public Task UpdateAsync(int id, UpdateProductDto dto)
+        public async Task UpdateAsync(int id, UpdateProductDto dto)
         {
-            throw new NotImplementedException();
+            var product = await _productRepository.GetByIdAsync(id);
+            if (product == null)
+                throw new InvalidOperationException("Product not found");
+
+            product.UpdateDetails(dto.Name, dto.Description, dto.Price);
+            await _productRepository.UpdateAsync(product);
         }
 
-        public Task DeleteAsync(int id)
+        public async Task DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var product = await _productRepository.GetByIdAsync(id);
+            if (product == null)
+                throw new InvalidOperationException("Product not found");
+
+            await _productRepository.DeleteAsync(product.Id);
         }
     }
 }

@@ -11,8 +11,8 @@ namespace Infrastructure.Data
         {
         }
 
-        public DbSet<Product> Products { get; set; }
-
+        public DbSet<Product> Product { get; set; }
+        /*
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Product>().HasKey(p => p.Id);
@@ -23,7 +23,22 @@ namespace Infrastructure.Data
                 new Product("Test Product 2", "Description 2", 29.99m) { Id = 2 }
             );
         }
+        */
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+            modelBuilder.Entity<Product>(entity =>
+            {
+                entity.ToTable("Product", "Production");
+                entity.HasKey(product => product.Id);
+                entity.Property(product => product.Id).HasColumnName("ProductID");
+                entity.Property(product => product.Price).HasColumnName("ListPrice");
+                entity.Ignore(product => product.Description);
+            });
+        }
 
     }
 }
